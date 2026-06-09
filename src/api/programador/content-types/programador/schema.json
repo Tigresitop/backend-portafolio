@@ -1,0 +1,71 @@
+{
+  "kind": "collectionType",
+  "collectionName": "programadors",
+  "info": {
+    "singularName": "programador",
+    "pluralName": "programadors",
+    "displayName": "Programador"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "especialidad": {
+      "type": "string"
+    },
+    "descripcionBreve": {
+      "type": "text"
+    },
+    "descripcionCompleta": {
+      "type": "blocks"
+    },
+    "fotoPerfil": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "correo": {
+      "type": "email"
+    },
+    "enlaceGithub": {
+      "type": "string"
+    },
+    "estadoActivo": {
+      "type": "boolean"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nombre"
+    },
+    "proyectos": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::proyecto.proyecto",
+      "mappedBy": "programadores"
+    },
+    "enlaceLinkedIn": {
+      "type": "string"
+    },
+    "experiencias": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::experiencia.experiencia",
+      "mappedBy": "programadors"
+    },
+    "habilidads": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::habilidad.habilidad",
+      "mappedBy": "programadors"
+    }
+  }
+}

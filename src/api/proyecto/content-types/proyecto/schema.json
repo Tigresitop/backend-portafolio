@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "proyectos",
+  "info": {
+    "singularName": "proyecto",
+    "pluralName": "proyectos",
+    "displayName": "Proyecto"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "descripcionBreve": {
+      "type": "text"
+    },
+    "descripcionCompleta": {
+      "type": "blocks"
+    },
+    "imagenPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "tecnologias": {
+      "type": "string"
+    },
+    "enlaceRepositorio": {
+      "type": "string"
+    },
+    "destacado": {
+      "type": "boolean"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nombre"
+    },
+    "tipoProyecto": {
+      "type": "enumeration",
+      "enum": [
+        "Académico",
+        "Personal",
+        "Laboral"
+      ]
+    },
+    "programadores": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::programador.programador",
+      "inversedBy": "proyectos"
+    }
+  }
+}

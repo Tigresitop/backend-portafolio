@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "habilidads",
+  "info": {
+    "singularName": "habilidad",
+    "pluralName": "habilidads",
+    "displayName": "Habilidad"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "iconoClass": {
+      "type": "string"
+    },
+    "programadors": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::programador.programador",
+      "inversedBy": "habilidads"
+    }
+  }
+}

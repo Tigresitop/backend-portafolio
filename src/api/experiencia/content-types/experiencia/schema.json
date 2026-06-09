@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiencias",
+  "info": {
+    "singularName": "experiencia",
+    "pluralName": "experiencias",
+    "displayName": "Experiencia"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "puesto": {
+      "type": "string"
+    },
+    "empresa": {
+      "type": "string"
+    },
+    "fechaInicio": {
+      "type": "string"
+    },
+    "fechaFin": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "programadors": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::programador.programador",
+      "inversedBy": "experiencias"
+    }
+  }
+}
